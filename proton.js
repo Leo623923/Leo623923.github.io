@@ -1,0 +1,9 @@
+// One proton, drawn the same way wherever it appears: a ball with an axis that sweeps round. `min` stops the lines thinning out when it is the main thing on the page.
+const K = '#171719', B = '#F0E9D8';
+export function proton(x, cx, cy, r, turn, til, { ring = true, min = 1, fill = B } = {}) {
+  if (r <= .3) return; const lw = Math.max(5 * min, r * .085), al = r * 2.05, sy = .30, tx = Math.cos(turn) * Math.sin(til) * al, ty = -Math.cos(til) * al, tz = Math.sin(turn) * Math.sin(til) * al, P3 = (u, v, q) => [cx + u, cy + v + q * sy]; x.lineCap = 'round'; x.lineJoin = 'round';
+  const [ax1, ay1] = P3(tx, ty, tz), [ax0, ay0] = P3(-tx * .72, -ty * .72, -tz * .72); x.strokeStyle = K; x.lineWidth = lw; x.beginPath(); x.moveTo(ax0, ay0); x.lineTo(cx, cy); x.stroke(); x.fillStyle = fill; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); x.lineWidth = Math.max(3 * min, r * .035); x.stroke();
+  if (r > 14) { x.save(); x.beginPath(); x.arc(cx, cy, r, 0, 7); x.clip(); x.strokeStyle = '#17171973'; x.lineWidth = 1.2; x.beginPath(); for (let i = 1; i < 12; i++) { const q = r * (.66 + i * .085), ox = cx - r * .34, oy = cy - r * .38; x.moveTo(ox + Math.cos(-.3) * q, oy + Math.sin(-.3) * q); x.arc(ox, oy, q, -.3, 2.0); } x.stroke(); x.restore(); }
+  if (ring) { x.strokeStyle = K; x.lineWidth = 2 * Math.min(1, r / 40); x.setLineDash([2, 8]); x.beginPath(); x.ellipse(cx, cy + ty, Math.sin(til) * al, Math.sin(til) * al * sy, 0, 0, 7); x.stroke(); x.setLineDash([]); }
+  x.strokeStyle = K; x.lineWidth = lw; const sx = cx + tx * .47, s2 = cy + ty * .47 + tz * .47 * sy, an = Math.atan2(ay1 - s2, ax1 - sx), hd = r * .30; x.beginPath(); x.moveTo(sx, s2); x.lineTo(ax1 - Math.cos(an) * hd * .8, ay1 - Math.sin(an) * hd * .8); x.stroke(); x.fillStyle = K; x.beginPath(); x.moveTo(ax1, ay1); x.lineTo(ax1 - Math.cos(an - .42) * hd, ay1 - Math.sin(an - .42) * hd); x.lineTo(ax1 - Math.cos(an + .42) * hd, ay1 - Math.sin(an + .42) * hd); x.closePath(); x.fill();
+}
