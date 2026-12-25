@@ -1,0 +1,14 @@
+name,number_in_first_31,verdict,identification,rosat_error_arcsec,nearest_sdss_source_arcsec,star_gaia_g_mag,star_distance_pc,star_motion_arcsec_per_yr,star_separation_2016_arcsec,star_separation_1990_arcsec
+2RXS J001614.0+195141,,star,"GJ 1006AB, nearby red dwarf pair",4.709,11.57,10.909,15.4,1.04,25.6,3.0
+2RXS J073437.1+315223,,star,"YY Gem (Castor C), flare star",1.958,14.0,8.296,15.1,0.22,14.7,13.4
+2RXS J085816.4+194646,27,open,"Catalogued as flare star GJ 1116, but still about 60 arcsec away after correcting for motion",6.622,15.11,11.966,5.2,0.77,68.2,59.0
+2RXS J105630.3+070119,,star,"Wolf 359, nearby flare star",4.991,12.06,11.038,2.4,4.72,108.8,13.9
+2RXS J122940.6+181645,21,faded,"RBS 1116, probable BL Lac; Chandra saw nothing in 2001",4.324,9.18,,,,,
+2RXS J123319.0+090111,,star,"Wolf 424, nearby flare star pair",5.517,11.08,11.235,4.3,1.81,53.4,8.1
+2RXS J130848.5+212710,8,known neutron star,RX J1308.6+2127,4.116,10.25,,,,,
+2RXS J153407.7+644718,4,open,No identification; faint unclassified blue object nearby,4.683,11.18,,,,,
+2RXS J160518.8+324910,10,known neutron star,RX J1605.3+3249,2.845,7.21,,,,,
+2RXS J163421.1+570933,5,star,"CM Draconis, flare star pair",4.809,100.29,11.491,14.9,1.62,38.4,3.4
+2RXS J214303.7+065421,26,known neutron star,RX J2143.0+0654,6.058,13.03,,,,,
+2RXS J221719.7-084800,,star,"GJ 852, nearby red dwarf pair",6.057,16.98,12.086,11.1,0.54,25.0,11.8
+2RXS J223323.5-093702,,star,"GJ 4282, nearby red dwarf pair",6.428,14.57,12.007,26.1,0.14,13.8,16.4

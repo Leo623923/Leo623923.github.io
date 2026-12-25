@@ -1,0 +1,30 @@
+The corrected search, run on 23/12/2026
+
+STAGE 1. Server: https://heasarc.gsfc.nasa.gov/xamin/vo/tap   (1445 sources in the whole sky; 198 left, north of dec -27)
+SELECT a.name AS name, a.ra AS ra, a.dec AS dec, a.x_pixel_error AS ex, a.y_pixel_error AS ey
+FROM rass2rxs AS a WHERE a.dec > -27
+AND a.hardness_ratio_1-a.hardness_ratio_1_error <= 0 AND a.hardness_ratio_2-a.hardness_ratio_2_error <= 0
+AND a.x_pixel_error > 0 AND a.y_pixel_error > 0
+AND a.x_pixel_error*a.x_pixel_error+a.y_pixel_error*a.y_pixel_error <= 0.1111111111
+AND ((a.counts>=100 AND a.bb_dof>=4 AND a.bb_chi2_reduced<1.5 AND a.bb_flux>=1.348963e-12)
+ OR ((a.counts<100 OR a.bb_dof<4 OR a.bb_chi2_reduced>=1.5 OR a.bb_flux IS NULL) AND a.count_rate*7.15e-12>=1.348963e-12))
+AND NOT EXISTS (SELECT 1 FROM tycho2 AS b WHERE CONTAINS(POINT('ICRS',b.ra,b.dec),CIRCLE('ICRS',a.ra,a.dec,0.010000))=1)
+AND NOT EXISTS (SELECT 1 FROM milliquas AS c WHERE CONTAINS(POINT('ICRS',c.ra,c.dec),CIRCLE('ICRS',a.ra,a.dec,0.008333))=1)
+AND NOT EXISTS (SELECT 1 FROM veroncat AS d WHERE CONTAINS(POINT('ICRS',d.ra,d.dec),CIRCLE('ICRS',a.ra,a.dec,0.008333))=1)
+
+STAGE 2. Server: http://dc.g-vo.org/tap   (upload the stage 1 table as t1; 66 left with no Gaia source within 2 sigma)
+SELECT t.name, t.ra, t.dec, t.ex, t.ey FROM TAP_UPLOAD.t1 AS t LEFT JOIN
+(SELECT DISTINCT t.name FROM TAP_UPLOAD.t1 AS t JOIN gaia.edr3lite AS s
+ ON DISTANCE(POINT(t.ra,t.dec),POINT(s.ra,s.dec)) < 0.00834
+ WHERE DISTANCE(POINT(t.ra,t.dec),POINT(s.ra,s.dec)) < 0.025*SQRT(t.ex*t.ex+t.ey*t.ey)) AS m
+ON t.name = m.name WHERE m.name IS NULL
+
+STAGE 3. Same server   (upload the stage 2 table as t1, about 22 rows at a time or in asynchronous mode)
+SELECT t.name, COUNT(*) AS n, MIN(DISTANCE(POINT(t.ra,t.dec),POINT(s.ra,s.dec)))*3600 AS sep,
+ 90*SQRT(t.ex*t.ex+t.ey*t.ey) AS lim
+FROM TAP_UPLOAD.t1 AS t JOIN sdssdr16.main AS s ON DISTANCE(POINT(t.ra,t.dec),POINT(s.ra,s.dec)) < 0.05
+GROUP BY t.name, t.ex, t.ey
+Sources not returned lie outside SDSS. Keep rows with sep > lim AND sep > 7: 39 in SDSS, 20 beyond 2 sigma, 13 beyond 7 arcsec.
+
+Not applied: the small Tycho supplement from the first run.
+Gaia positions are for 2016. The first run used 2000.
