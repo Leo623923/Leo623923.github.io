@@ -1,6 +1,7 @@
 // The handovers. The last picture of one room becomes the first picture of the next.
 // Each has three parts: it leaves the old room (a), holds while the next one loads (h), and lands where the next room draws it (b).
 // A room says where its picture is with hand(). Nothing here runs with reduced motion, or from any link but the one at the end of a room.
+import { fit, dots } from './fit.js';
 import { proton } from './proton.js';
 import { NAME, NAME_W, NAME_I } from './name.js';
 const K = '#171719', B = '#F0E9D8', U = '#1717A6', C = '#4149E8', V = '#D9432F', A = '#D8E34A';
@@ -33,12 +34,13 @@ function sign(x, w, h, S) { const { part, u, from, to } = S, low = w < 820 || w 
 
 const PAIR = { 'stars>paintings': [canvas, 800, 1600], 'universe>nmr': [spin, 1000, 1500], 'nmr>film': [trace, 800, 1700], 'film>leo': [sign, 550, 1500] };
 export const has = (pair) => !!PAIR[pair];
+const UNIT = (o) => { const m = fit(); return o && Object.fromEntries(Object.entries(o).map(([k, v]) => [k, k === 'turn' || k === 'til' ? v : v / m])); };
 // room.hand() is asked once on the way out. `held` starts in the middle, for a page that was just loaded
 export function depart(pair, room, held = false) {
-  const [draw, ta, tb] = PAIR[pair] ?? []; if (!draw) return null; let from = null; try { from = room?.hand?.() ?? null; } catch (e) { /* it leaves from the middle instead */ } if (!from && !held) return null;
-  const c = document.createElement('canvas'), x = c.getContext('2d'); c.className = 'handover'; c.setAttribute('aria-hidden', 'true'); document.body.append(c); let w = 0, h = 0, raf = 0, dead = false; const S = { part: held ? 'h' : 'a', u: 0, t: 0, from, to: null }; let was = performance.now(), rate = 1, get = null, each = null, done = null;
-  const paint = () => { const d = Math.min(devicePixelRatio || 1, 2); if (w !== innerWidth || h !== innerHeight) { w = innerWidth; h = innerHeight; c.width = w * d; c.height = h * d; } x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, h); draw(x, w, h, S); };
-  const at = (n) => { const dt = Math.max(0, n - was) * rate; was = Math.max(was, n); S.t += dt / 1000; const len = S.part === 'a' ? ta : S.part === 'b' ? tb : 0; if (len) { S.u = clamp(S.u + Math.min(dt, 120 * rate) / len); if (get) { try { S.to = get() ?? S.to; } catch (e) { /* keep the last place */ } } } paint(); each?.(S.u); if (len && S.u >= 1) { const ok = done; done = null; if (S.part === 'a') { S.part = 'h'; S.u = 0; } ok?.(); } };
+  const [draw, ta, tb] = PAIR[pair] ?? []; if (!draw) return null; let from = null; try { from = UNIT(room?.hand?.()) ?? null; } catch (e) { /* it leaves from the middle instead */ } if (!from && !held) return null;
+  const c = document.createElement('canvas'), x = c.getContext('2d'); c.className = 'handover'; c.setAttribute('aria-hidden', 'true'); document.body.append(c); let w = 0, h = 0, was2 = 0, raf = 0, dead = false; const S = { part: held ? 'h' : 'a', u: 0, t: 0, from, to: null }; let was = performance.now(), rate = 1, get = null, each = null, done = null;
+  const paint = () => { const m = fit(), d = dots(); if (w !== innerWidth / m || h !== innerHeight / m || d !== was2) { w = innerWidth / m; h = innerHeight / m; was2 = d; c.width = w * d; c.height = h * d; } x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, h); draw(x, w, h, S); };
+  const at = (n) => { const dt = Math.max(0, n - was) * rate; was = Math.max(was, n); S.t += dt / 1000; const len = S.part === 'a' ? ta : S.part === 'b' ? tb : 0; if (len) { S.u = clamp(S.u + Math.min(dt, 120 * rate) / len); if (get) { try { S.to = UNIT(get()) ?? S.to; } catch (e) { /* keep the last place */ } } } paint(); each?.(S.u); if (len && S.u >= 1) { const ok = done; done = null; if (S.part === 'a') { S.part = 'h'; S.u = 0; } ok?.(); } };
   const tick = (n) => { if (dead) return; raf = requestAnimationFrame(tick); at(n); }; paint(); raf = requestAnimationFrame(tick);
   // anyone in a hurry can tap or press a key
   const hurry = () => { rate = 4; }; c.addEventListener('pointerdown', hurry); addEventListener('keydown', hurry);

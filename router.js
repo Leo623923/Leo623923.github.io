@@ -1,4 +1,5 @@
 // Every place has an address, and this is the only file that moves between them.
+import { fit } from './fit.js';
 import { mountDial, PLACES } from './dial.js';
 import { depart, has, noted } from './hand.js';
 const ROOT = new URL('.', import.meta.url), body = document.body, $ = (s) => document.querySelector(s), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -50,7 +51,7 @@ async function hop(id, p, old, H) {
 const PLAIN = { stars: 'stars', paintings: 'art', universe: 'cosmos', film: 'brain', nmr: 'nmr' };
 function plainly(id, e, old) { console.warn(e); document.querySelectorAll('.room,#art-world,#tv-room').forEach((n) => { if (n !== old?.root) n.remove(); }); body.classList.add('nogl', 'still'); Oct.busy = false; opts = { at: PLAIN[id] }; history.replaceState(null, '', url('leo')); return move('leo'); }
 // a link can open a room at the part that proves the claim
-function land(root, at) { const q = at && root.querySelector('#q-' + at); if (!q) return; root.scrollTop += q.getBoundingClientRect().top - root.getBoundingClientRect().top - 52; const h = q.querySelector('h2') ?? q; h.tabIndex = -1; h.style.outline = 'none'; setTimeout(() => h.focus({ preventScroll: true }), 420); }
+function land(root, at) { const q = at && root.querySelector('#q-' + at); if (!q) return; root.scrollTop += q.getBoundingClientRect().top - root.getBoundingClientRect().top - 52 * fit(); const h = q.querySelector('h2') ?? q; h.tabIndex = -1; h.style.outline = 'none'; setTimeout(() => h.focus({ preventScroll: true }), 420); }
 const dropShelf = () => { shelf?.close(); shelf = null; };
 function jump(q, first, at) { const s = $('#plain'), view = q === 'finance' ? 'finance' : 'physics', top = !at && q !== 'cv'; if (top || first) { s.dataset.view = view; for (const a of s.querySelectorAll('.me-t a')) a.dataset.go === view ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); } part(top ? 'top' : at ?? q, first); lit?.(); if (first || !top) s.querySelector('h1').focus({ preventScroll: true }); }
 let lit = null;
