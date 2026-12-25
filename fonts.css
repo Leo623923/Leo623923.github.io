@@ -1,0 +1,10 @@
+/* The type for the whole site. Every page, chart and drawing uses these four names, so a face is changed here and nowhere else.
+   Headings are Technor and labels General Sans, by Indian Type Foundry, from Fontshare, under the ITF Free Font License. The files are as supplied. */
+@font-face{font-family:"Octaves Display";src:url(fonts/Technor-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Octaves Sans";src:url(fonts/GeneralSans-Variable.ttf) format("truetype");font-weight:700;font-variation-settings:"wght" 700;font-display:swap}
+@font-face{font-family:"Octaves Sans";src:url(fonts/GeneralSans-VariableItalic.ttf) format("truetype");font-weight:700;font-variation-settings:"wght" 700;font-style:italic;font-display:swap}
+@font-face{font-family:"Octaves Text";src:url(fonts/literata-latin-wght-normal.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Octaves Text";src:url(fonts/literata-latin-wght-italic.woff2) format("woff2");font-weight:200 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Octaves Hand";src:url(fonts/kalam-latin-300-normal.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Octaves Hand";src:url(fonts/kalam-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{--display:"Octaves Display",system-ui,sans-serif;--sans:"Octaves Sans",system-ui,sans-serif;--text:"Octaves Text",Georgia,serif;--hand:"Octaves Hand",cursive}
